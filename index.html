@@ -166,7 +166,7 @@ document.addEventListener("DOMContentLoaded", () => {
 		const passphr2 = textenc.encode(passphr);
 		const site = E("site").value.trim().normalize("NFC");
 		const salt = E("salt").value.trim().normalize("NFC");
-		const salt2 = textenc.encode(site + "\x20" + salt + "\x20" + count);
+		const salt2 = textenc.encode(site + "\t" + salt + "\t" + count);
 
 		cancelGenerate = scrypt(passphr2, salt2, 1<<cost, 8, iter, 32*plen, (dk) => {
 			let v = "";
